@@ -1,7 +1,4 @@
 To run Red on Catalina you either need to wait for 64 bit version or run it in a container. Docker is a common solution, but I don’t understand Docker, it’s too complicated IMO. I found [Multipass](https://multipass.run/) from Canonical which took me about five minutes to install and understand. I expect that Docker would take like five years and by then, I hope we will have 64bit version of Red.
-# Prerequisites
-
-Allow SSH access to your Mac.
 
 # Multipass
 
@@ -14,11 +11,6 @@ multipass launch --name red
 multipass shell red
 ```
 
-Create or copy SSH keys to VM and from the VM gain passwordless SSH access to Mac:
-
-```
-ssh-copy-id user@<mac-ip>
-```
 Add 32bit support:
 
 ```
@@ -59,28 +51,16 @@ sudo mv /usr/bin/red /usr/bin/red.old`
 sudo cp console /usr/bin/red
 ```
 
-# SSHFS
+# filesystem access
 
-Because we are running in VM, we need to access it, `scp`ing every file would be PITA, so let’s use SSHFS:
-
-On VM:
+To access host filesystem from Multipass container, use `mount` command on macOS:
 
 ```
-sudo apt-get update
-sudo apt-get install sshfs
-sudo vim /etc/fstab
+multipass mount ~ red
 ```
 
-Now add the host filesystem you want to access from VM. To do it, modify the `/etc/fstab` file. Add as a last line for example:
-
-```
-<mac-user>@<mac-ip>:/ /mnt/mac  fuse.sshfs x-systemd.automount,_netdev,user,idmap=user,transform_symlinks,identityfile=/home/ubuntu/.ssh/id_ed25519,allow_other,default_permissions 0 0
-```
-
-To get the <mac-ip>, run `ifconfig` on Mac and look for `bridge100` interface (at least that’s the name on my system).
-
-Reboot the VM and check if you have access to macOS filesystem from VM, for example with `ls /mnt/mac`. If yes, you should be ready to use Red on Catalina.
-
+This will mount your macOS home directory to the container using the same path as on macOS, e.g. `/Users/<your-name>`.
+ 
 # running Red
 
 You can try `multipass exec red red` and if you followed this guide, Red console should open. To make things easier, you can create a script `red` in `/usr/local/bin` to run Red automatically:
@@ -104,7 +84,7 @@ fi
 multipass exec red red
 ```
 
-Now you can try running Red in macOS console with `red`. Red console should open and you should be able to access macOS filesystem with `cd %/mnt/mac`
+Now you can try running Red in macOS console with `red`. Red console should open and you should be able to access macOS filesystem on the path specified with `mount`.
 
 # TODO
 
