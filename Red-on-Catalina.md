@@ -48,3 +48,22 @@ chmod +x console
 sudo mv /usr/bin/red /usr/bin/red.old`
 sudo cp console /usr/bin/red
 ```
+
+# SSHFS
+
+Because we are running in VM, we need to access it, `scp`ing every file would be PITA, so let’s use SSHFS. It’s easy with Homebrew:
+
+```
+brew install --cask osxfuse
+brew install sshfs
+sshfs ubuntu@192.168.64.2: /Volumes/vm
+```
+
+You need to allow running FUSE in System preferences. Replace `/Volumes/vm` with your preffered destination.
+
+On VM:
+
+```
+sudo apt-get update
+sudo apt-get install sshfs
+```
