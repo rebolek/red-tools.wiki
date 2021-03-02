@@ -105,3 +105,7 @@ multipass exec red red
 ```
 
 Now you can try running Red in macOS console with `red`. Red console should open and you should be able to access macOS filesystem with `cd %/mnt/mac`
+
+# TODO
+
+* find a way to automatically CD to a current directory
