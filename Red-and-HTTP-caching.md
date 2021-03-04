@@ -33,3 +33,7 @@
 * The current structure should add one level - a separate directory per SLD (e.g. example.org). Caching files by hash makes sense even if MD5 could be replaced by something useful like SHA1 at least.
 
 * Keeping validity date is necessary. However, having DB for all cached files is overkill. Oldes proposed this should be dealt with on a filesystem level, which is one possibility, I prefer having an index of files with expiration dates in each server's (or even `XX` structure) directory. While it adds some work on the Red side, it lowers dependency on a filesystem. Such index would be a simpe key/value pair of filename/hash and expiration date.
+
+## Resources
+
+https://httptoolkit.tech/blog/http-wtf/
