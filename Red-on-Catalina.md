@@ -1,4 +1,4 @@
-To run Red on Catalina you either need to wait for 64 bit version or run it in a container. Docker is a common solution, but I don’t understand Docker, it’s too complicated IMO. I found [Multipass](https://multipass.run/) from Canonical which took me about five minutes to install and understand. I expect that Docker would take like five years and by then, I hope we will have 64bit version of Red.
+To run Red on Catalina you either need to wait for 64-bit version or run it in a container. The are multiple solutions, this guide will focus on [Multipass](https://multipass.run/) and [Docker]().
 
 # Multipass
 
@@ -51,7 +51,7 @@ sudo mv /usr/bin/red /usr/bin/red.old`
 sudo cp console /usr/bin/red
 ```
 
-# filesystem access
+## filesystem access
 
 To access host filesystem from Multipass container, use `mount` command on macOS:
 
@@ -61,7 +61,7 @@ multipass mount ~ red
 
 This will mount your macOS home directory to the container using the same path as on macOS, e.g. `/Users/<your-name>`.
  
-# running Red
+## running Red
 
 You can try `multipass exec red red` and if you followed this guide, Red console should open. To make things easier, you can create a script `red` in `/usr/local/bin` to run Red automatically:
 
@@ -79,13 +79,16 @@ then
 multipass start red
 fi
 
-# now Red can run
+## now Red can run
 
 multipass exec red red
 ```
 
 Now you can try running Red in macOS console with `red`. Red console should open and you should be able to access macOS filesystem on the path specified with `mount`.
 
-# TODO
+## TODO
 
-* find a way to automatically CD to a current directory
+* Find a way to automatically CD to a current directory
+
+# Docker
+
