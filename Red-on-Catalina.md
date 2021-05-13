@@ -121,6 +121,13 @@ Also I have a file called `red` in path (I use `/usr/local/bin/red` but you may 
 docker run -it --init -w /red -v "$(pwd):/red" red
 ```
 
+## Building the image
+
+In the directory where you have the above Dockerfile, run the following command:
+
+```
+docker build -t red .
+```
 ## What’s not implemented
 
 Docker image doesn’t preserve path. It runs in the current directory but in names changes to `%/red/`. If someone knows a solution, feel free to add it to this wiki, I would appreciate it.
