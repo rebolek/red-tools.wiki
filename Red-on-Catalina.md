@@ -92,3 +92,35 @@ Now you can try running Red in macOS console with `red`. Red console should open
 
 # Docker
 
+My Docker image is available at https://hub.docker.com/r/rebolek/red
+
+Here’s the Dockerfile content:
+
+```
+FROM debian:unstable-slim
+ENV TERM=xterm LANG=C.UTF-8 LC_ALL=C.UTF-8
+WORKDIR .
+RUN dpkg --add-architecture i386 && apt-get update -qq && \
+        apt-get upgrade -yqq && apt-get install -yqq \
+        --no-install-recommends curl git libc6:i386 libcurl4:i386 \
+        libgdk-pixbuf2.0-0:i386 && \
+        apt-get install -yqq --reinstall ca-certificates
+RUN curl http://www.rebol.com/downloads/v278/rebol-core-278-4-3.tar.gz \
+        | tar zxv && mv releases/rebol-core/rebol bin/  && rm -rf releases
+RUN git clone https://github.com/red/red.git && cd red && \
+        echo 'Rebol[]\ndo/args %red.r "-r environment/console/CLI/console.red"\n' \
+        > build-red.r
+RUN cd red && rebol build-red.r && mv console /bin/red
+ENTRYPOINT ["red"]
+```
+
+Also I have a file called `red` in path (I use `/usr/local/bin/red` but you may want to put it elsewhere) that runs the Docker image. The `red` file has this content:
+
+```
+#!/bin/sh
+docker run -it --init -w /red -v "$(pwd):/red" red
+```
+
+## What’s not implemented
+
+Docker image doesn’t preserve path. It runs in the current directory but in names changes to `%/red/`. If someone knows a solution, feel free to add it to this wiki, I would appreciate it.
