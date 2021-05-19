@@ -128,6 +128,8 @@ In the directory where you have the above Dockerfile, run the following command:
 ```
 docker build -t red .
 ```
-## What’s not implemented
+## TODO
 
-Docker image doesn’t preserve path. It runs in the current directory but in names changes to `%/red/`. If someone knows a solution, feel free to add it to this wiki, I would appreciate it.
+* Docker image doesn’t preserve path. It runs in the current directory but in names changes to `%/red/`. If someone knows a solution, feel free to add it to this wiki, I would appreciate it.
+
+* Docker doesn’t seem to catch `CTRL+C` even if the docs say that it should with `-i -t`.
