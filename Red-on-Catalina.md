@@ -128,6 +128,14 @@ In the directory where you have the above Dockerfile, run the following command:
 ```
 docker build -t red .
 ```
+
+If you want to rebuild the image frow newest sources, use `--no-cache` option:
+
+```
+docker build --no-cache -t red .
+```
+
+
 ## TODO
 
 * Docker image doesn’t preserve path. It runs in the current directory but in names changes to `%/red/`. If someone knows a solution, feel free to add it to this wiki, I would appreciate it.
