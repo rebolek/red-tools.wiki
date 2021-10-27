@@ -1,5 +1,7 @@
 This document describes the state of network protocols I wrote for Red.
 
+# List of Red’s protocols
+
 ## HTTP
 
 Probably the most important protocol. All my HTTP-related work is in the [CASTR repo](https://gitlab.com/rebolek/castr/).
@@ -79,6 +81,48 @@ I have no intention to make MySQL server in Red.
 
 ## Websocket
 
-### Client
+### Client and Server
 
-### Server
+Both client and server are in the early stage and don’t work properly yet.
+
+# Comparison to Rebol
+
+Here’s a list of Rebol’s protocols (version 2.7.8, 6-1-2011) and notes about the state of support in Red:
+
+## Finger 
+
+[Finger - RFC 1288](https://datatracker.ietf.org/doc/html/rfc1288)
+
+Finger is an easy protocol and it makes sense to support it.
+
+## Whois 
+
+[Whois - RFC 3912](https://datatracker.ietf.org/doc/html/rfc3912)
+
+Whois is a very simple protocol that can be implemented in a few lines. It makes sense to support it.
+
+## Daytime 
+
+[Daytime - RFC 867](https://datatracker.ietf.org/doc/html/rfc867)
+
+[Time - RFC 867](https://datatracker.ietf.org/doc/html/rfc867)
+
+[NTP - RFC 5905](https://datatracker.ietf.org/doc/html/rfc5905)
+
+While both Daytime and Time protocol are very easy to implement, if we want to support time synchronization in Red, we should focus on NTP instead.
+
+## Email: SMTP ESMTP POP IMAP 
+
+Adding support for SMTP and IMAP (over SSL) makes sense.
+
+## HTTP 
+
+See above.
+
+## FTP 
+
+FTP is considered insecure and is being abandoned. Other protocols are recommended instead. IMO it makes no sense to support FTP directly.
+
+## NNTP
+
+I doubt that NNTP is still being used widely in 2021. It’s probably not worth implementing.
