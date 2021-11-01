@@ -13,7 +13,9 @@ Here’s a list of features:
 
 * Support for different encodings than UTF-8. Currently, there is support for the 10 most popular non-CJK encodings. More can be added easily.
 
-* Conversion to a proper Red type based on MIME headers.
+* Conversion of response to a proper Red type based on MIME headers.
+
+* Conversion of Red request data to HTTP form (both GET and POST request).
 
 * Support for different encodings (chunked, gzip, ...)
 
@@ -31,13 +33,15 @@ Due to a bug in the new IO, redirection doesn’t work yet. The connection gets 
 
 ##### Caching
 
-I’m not a big fan of `-thru` functions. They probably made sense 20 years ago but now HTTP defines a caching mechanism in a great detail and we should follow the specs. It’s not implemented yet because it’s been a low priority.
+I’m not a big fan of `-thru` functions. They probably made sense 20 years ago but now HTTP defines a caching mechanism in great detail and we should follow the specs. It’s not implemented yet because it’s been a low priority.
 
 ### Server
 
-Red should have an HTTP server built in. It doesn’t need to be a full-fledged server, but it’s necessary to have at least a basic one for some workflows (OAuth2 authentication, etc.)
+Red should have an HTTP server built-in. It doesn’t need to be a full-fledged server, but it’s necessary to have at least a basic one for some workflows (OAuth2 authentication, etc.)
 
-My [Hub server](https://gitlab.com/rebolek/castr/-/blob/master/hub.red) is probably an overkill for such a simple function (it focuses on security which is not so important for a basic web server that would run locally for a limited time) but it’s a good place to test the functionality. There is currently a bug in Red that prevents the server from running for a long time - probably some GC-related memory corruption.
+My [Hub server](https://gitlab.com/rebolek/castr/-/blob/master/hub.red) is probably overkill for such a simple function (it focuses on security which is not so important for a basic web server that would run locally for a limited time) but it’s a good place to test the functionality. There is currently a bug in Red that prevents the server from running for a long time - probably some GC-related memory corruption.
+
+You can see the server in action [here](https://rblk.eu/).
 
 ## MQTT
 
@@ -80,6 +84,8 @@ PostgreSQL client will be done once MySQL client is finished.
 I have no intention to make MySQL server in Red.
 
 ## Websocket
+
+[Websocket - RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455)
 
 ### Client and Server
 
