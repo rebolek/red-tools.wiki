@@ -45,7 +45,8 @@ You can see the server in action [here](https://rblk.eu/).
 
 ## MQTT
 
-[Red’s MQTT](https://github.com/rebolek/mqtt)
+[MQTT spec](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
+[MQTT client](https://github.com/rebolek/mqtt)
 
 ### Client and Server
 
@@ -54,6 +55,9 @@ Both client and server are developed together. The basic functionality is there,
 NOTE: Server is called `broker` in MQTT’s terminology.
 
 ## Redis
+
+[Redis spec](https://redis.io/topics/protocol)
+[Redis client](https://github.com/rebolek/prot-redis/tree/red)
 
 ### Client
 
@@ -64,6 +68,9 @@ Red’s Redis client is a port of my Rebol3 Redis client. It implements full [RE
 I have no intention to make Redis server in Red.
 
 ## MySQL
+
+[MySQL spec](https://dev.mysql.com/doc/dev/mysql-server/latest/PAGE_PROTOCOL.html)
+[MySQL client - not public yet]()
 
 ### Client
 
@@ -86,6 +93,7 @@ I have no intention to make MySQL server in Red.
 ## Websocket
 
 [Websocket - RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455)
+[Websocket client and server - code is not public yet]()
 
 ### Client and Server
 
@@ -118,6 +126,10 @@ Whois is a very simple protocol that can be implemented in a few lines. It makes
 While both Daytime and Time protocol are very easy to implement, if we want to support time synchronization in Red, we should focus on NTP instead.
 
 ## Email: SMTP ESMTP POP IMAP 
+
+[ESMTP - RFC 1869](https://datatracker.ietf.org/doc/html/rfc1869)
+[SMTP-AUTH - RFC 2554](https://datatracker.ietf.org/doc/html/rfc2554)
+[IMAP - RFC 9051](https://datatracker.ietf.org/doc/html/rfc9051)
 
 Adding support for SMTP and IMAP (over SSL) makes sense.
 
