@@ -45,8 +45,8 @@ You can see the server in action [here](https://rblk.eu/).
 
 ## MQTT
 
-[MQTT spec](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
-[MQTT client](https://github.com/rebolek/mqtt)
+* [MQTT spec](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
+* [MQTT client](https://github.com/rebolek/mqtt)
 
 ### Client and Server
 
@@ -56,8 +56,8 @@ NOTE: Server is called `broker` in MQTT’s terminology.
 
 ## Redis
 
-[Redis spec](https://redis.io/topics/protocol)
-[Redis client](https://github.com/rebolek/prot-redis/tree/red)
+* [Redis spec](https://redis.io/topics/protocol)
+* [Redis client](https://github.com/rebolek/prot-redis/tree/red)
 
 ### Client
 
@@ -69,8 +69,8 @@ I have no intention to make Redis server in Red.
 
 ## MySQL
 
-[MySQL spec](https://dev.mysql.com/doc/dev/mysql-server/latest/PAGE_PROTOCOL.html)
-[MySQL client - not public yet]()
+* [MySQL spec](https://dev.mysql.com/doc/dev/mysql-server/latest/PAGE_PROTOCOL.html)
+* [MySQL client](https://gitlab.com/rebolek/protocols/-/blob/main/mysql/mysql-client.red)
 
 ### Client
 
@@ -92,8 +92,8 @@ I have no intention to make MySQL server in Red.
 
 ## Websocket
 
-[Websocket - RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455)
-[Websocket client and server - code is not public yet]()
+* [Websocket - RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455)
+* [Websocket client and server](https://gitlab.com/rebolek/protocols/-/tree/main/websocket)
 
 ### Client and Server
 
@@ -105,31 +105,29 @@ Here’s a list of Rebol’s protocols (version 2.7.8, 6-1-2011) and notes about
 
 ## Finger 
 
-[Finger - RFC 1288](https://datatracker.ietf.org/doc/html/rfc1288)
+* [Finger - RFC 1288](https://datatracker.ietf.org/doc/html/rfc1288)
 
 Finger is an easy protocol and it makes sense to support it.
 
 ## Whois 
 
-[Whois - RFC 3912](https://datatracker.ietf.org/doc/html/rfc3912)
+* [Whois - RFC 3912](https://datatracker.ietf.org/doc/html/rfc3912)
 
 Whois is a very simple protocol that can be implemented in a few lines. It makes sense to support it.
 
 ## Daytime 
 
-[Daytime - RFC 867](https://datatracker.ietf.org/doc/html/rfc867)
-
-[Time - RFC 867](https://datatracker.ietf.org/doc/html/rfc867)
-
-[NTP - RFC 5905](https://datatracker.ietf.org/doc/html/rfc5905)
+* [Daytime - RFC 867](https://datatracker.ietf.org/doc/html/rfc867)
+* [Time - RFC 867](https://datatracker.ietf.org/doc/html/rfc867)
+* [NTP - RFC 5905](https://datatracker.ietf.org/doc/html/rfc5905)
 
 While both Daytime and Time protocol are very easy to implement, if we want to support time synchronization in Red, we should focus on NTP instead.
 
 ## Email: SMTP ESMTP POP IMAP 
 
-[ESMTP - RFC 1869](https://datatracker.ietf.org/doc/html/rfc1869)
-[SMTP-AUTH - RFC 2554](https://datatracker.ietf.org/doc/html/rfc2554)
-[IMAP - RFC 9051](https://datatracker.ietf.org/doc/html/rfc9051)
+* [ESMTP - RFC 1869](https://datatracker.ietf.org/doc/html/rfc1869)
+* [SMTP-AUTH - RFC 2554](https://datatracker.ietf.org/doc/html/rfc2554)
+* [IMAP - RFC 9051](https://datatracker.ietf.org/doc/html/rfc9051)
 
 Adding support for SMTP and IMAP (over SSL) makes sense.
 
