@@ -45,7 +45,7 @@ You can see the server in action [here](https://rblk.eu/).
 
 ## MQTT
 
-[Red’s MQQT](https://github.com/rebolek/mqtt)
+[Red’s MQTT](https://github.com/rebolek/mqtt)
 
 ### Client and Server
 
