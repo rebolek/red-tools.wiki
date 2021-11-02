@@ -57,7 +57,7 @@ NOTE: Server is called `broker` in MQTT’s terminology.
 ## Redis
 
 * [Redis spec](https://redis.io/topics/protocol)
-* [Redis client](https://github.com/rebolek/prot-redis/tree/red)
+* [Redis client](https://gitlab.com/rebolek/protocols/-/tree/main/redis)
 
 ### Client
 
